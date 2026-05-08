@@ -1,0 +1,671 @@
+{% comment %}
+  Hero Brand Section - "We Grow Brands Online"
+  Upload this file to: sections/hero-brand-section.liquid
+{% endcomment %}
+
+<section class="hbs-section" id="hbs-{{ section.id }}">
+  <div class="hbs-bg-overlay"></div>
+
+  <div class="hbs-inner">
+
+    <!-- LEFT COLUMN -->
+    <div class="hbs-left">
+      <p class="hbs-eyebrow">{{ section.settings.eyebrow_text }}</p>
+
+      <h1 class="hbs-headline">{{ section.settings.headline | newline_to_br }}</h1>
+
+      <p class="hbs-subtext">{{ section.settings.subtext }}</p>
+
+      <a href="{{ section.settings.cta_url }}" class="hbs-cta">
+        {{ section.settings.cta_label }}
+        <span>›</span>
+      </a>
+
+      <div class="hbs-badges">
+        {% if section.settings.badge_1_text != blank %}
+        <div class="hbs-badge">
+          <p>{{ section.settings.badge_1_text }}</p>
+          <div class="hbs-stars">★★★★★</div>
+        </div>
+        {% endif %}
+
+        {% if section.settings.badge_2_text != blank %}
+        <div class="hbs-divider"></div>
+        <div class="hbs-badge">
+          <p class="hbs-badge-label">{{ section.settings.badge_2_label }}</p>
+          <p class="hbs-badge-value">{{ section.settings.badge_2_text }}</p>
+        </div>
+        {% endif %}
+      </div>
+    </div>
+
+    <!-- RIGHT COLUMN -->
+    <div class="hbs-right">
+
+      <!-- Single logos image (full background of right col) -->
+      {% if section.settings.logos_image != blank %}
+        <img
+          class="hbs-logos-img"
+          src="{{ section.settings.logos_image | img_url: '1200x' }}"
+          alt="{{ section.settings.logos_image_alt | default: 'Partner logos' }}"
+          loading="eager"
+        >
+      {% else %}
+        <div class="hbs-logos-placeholder">
+          <p>📤 Upload your logos image in the theme editor →<br><strong>Logos Image</strong></p>
+        </div>
+      {% endif %}
+
+      <!-- Video / Promo Box overlay -->
+{% if section.settings.show_video_box %}
+<div class="hbs-video-box">
+
+  {% if section.settings.video_url != blank %}
+    <video
+      class="hbs-bg-video"
+      autoplay
+      muted
+      loop
+      playsinline
+    >
+      <source src="{{ section.settings.video_url }}" type="video/mp4">
+    </video>
+  {% endif %}
+
+  <div class="hbs-video-overlay">
+    <p class="hbs-video-eyebrow">{{ section.settings.video_eyebrow }}</p>
+
+    <p class="hbs-video-title">
+      {{ section.settings.video_title }}
+    </p>
+    <button class="hbs-play-btn" onclick="openHbsVideoPopup()">
+      <svg viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="30" cy="30" r="28" stroke="url(#pg{{ section.id }})" stroke-width="2.5"/>
+        <polygon points="24,18 44,30 24,42" fill="white"/>
+        <defs>
+          <linearGradient id="pg{{ section.id }}" x1="0" y1="0" x2="60" y2="60" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#a78bfa"/>
+            <stop offset="100%" stop-color="#38bdf8"/>
+          </linearGradient>
+        </defs>
+      </svg>
+    </button>
+
+  </div>
+</div>
+
+<!-- POPUP VIDEO -->
+<div class="hbs-video-popup" id="hbsVideoPopup">
+  <div class="hbs-video-popup-inner">
+
+    <button class="hbs-close-popup" onclick="closeHbsVideoPopup()">
+      ×
+    </button>
+
+    <video controls autoplay class="hbs-popup-video">
+      <source src="{{ section.settings.video_url }}" type="video/mp4">
+    </video>
+
+  </div>
+</div>
+{% endif %}
+
+    </div>
+  </div>
+
+  <!-- Scroll indicator -->
+  <div class="hbs-scroll">
+    <span>SCROLL</span>
+    <div class="hbs-scroll-line"></div>
+  </div>
+</section>
+
+<style>
+  #hbs-{{ section.id }} {
+    position: relative;
+    min-height: 100vh;
+    background: linear-gradient(
+  111deg,
+  rgba(35, 126, 255, 1) 0%,
+  rgba(89, 51, 213, 1) 55%,
+  rgba(68, 36, 124, 1) 80%,
+  rgba(50, 31, 124, 1) 100%
+);
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+  }
+
+  #hbs-{{ section.id }} .hbs-bg-overlay {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 60% 80% at 20% 50%, rgba(99,40,200,0.45) 0%, transparent 60%),
+      radial-gradient(ellipse 40% 60% at 80% 30%, rgba(14,165,233,0.3) 0%, transparent 60%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  #hbs-{{ section.id }} .hbs-inner {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 48px;
+    max-width: 1550px;
+    margin: 0 auto;
+    padding: 40px 0px 40px 80px;
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  /* LEFT */
+  #hbs-{{ section.id }} .hbs-left {
+    flex: 0 0 42%;
+    max-width: 520px;
+  }
+
+  #hbs-{{ section.id }} .hbs-eyebrow {
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.8);
+    margin: 0 0 18px;
+  }
+
+  #hbs-{{ section.id }} .hbs-headline {
+    font-size: clamp(48px, 6vw, 82px);
+    font-weight: 900;
+    line-height: 1.0;
+    color: #ffffff;
+    margin: 0 0 24px;
+    letter-spacing: -0.02em;
+    text-transform: uppercase;
+  }
+
+  #hbs-{{ section.id }} .hbs-subtext {
+    font-size: 16px;
+    line-height: 1.7;
+    color: rgba(255,255,255,0.85);
+    margin: 0 0 34px;
+    max-width: 420px;
+  }
+
+  #hbs-{{ section.id }} .hbs-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 15px 32px;
+    border: 2px solid #ffffff;
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    text-decoration: none;
+    background: transparent;
+    margin-bottom: 44px;
+    transition: background 0.25s, color 0.25s;
+  }
+
+  #hbs-{{ section.id }} .hbs-cta:hover {
+    background: #ffffff;
+    color: #1a0a5e;
+  }
+
+  #hbs-{{ section.id }} .hbs-cta span {
+    font-size: 20px;
+    line-height: 1;
+  }
+
+  #hbs-{{ section.id }} .hbs-badges {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    flex-wrap: wrap;
+  }
+
+  #hbs-{{ section.id }} .hbs-stars {
+    color: #f59e0b;
+    font-size: 18px;
+    letter-spacing: 2px;
+    margin-bottom: 4px;
+  }
+
+  #hbs-{{ section.id }} .hbs-badge p {
+    margin: 0;
+    font-size: 15px;
+    color: rgba(255,255,255,0.9);
+    font-weight: 600;
+  }
+
+  #hbs-{{ section.id }} .hbs-divider {
+    width: 5px;
+    height: 44px;
+    background: rgba(255,255,255,0.3);
+  }
+
+  #hbs-{{ section.id }} .hbs-badge-label {
+    font-size: 15px !important;
+    color: rgba(255,255,255,0.65) !important;
+    font-weight: 600 !important;
+    margin-bottom: 3px !important;
+  }
+
+  #hbs-{{ section.id }} .hbs-badge-value {
+    font-size: 28px !important;
+    font-weight: 800 !important;
+    color: #ffffff !important;
+    font-style: italic;
+    font-family: Publico;
+  }
+
+  /* RIGHT */
+  #hbs-{{ section.id }} .hbs-right {
+    flex: 1;
+    position: relative;
+    min-height: 680px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* Logos image fills the entire right column */
+  #hbs-{{ section.id }} .hbs-logos-img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    opacity: 0.75;
+    pointer-events: none;
+  }
+
+  #hbs-{{ section.id }} .hbs-logos-placeholder {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px dashed rgba(255,255,255,0.25);
+    border-radius: 4px;
+    text-align: center;
+    padding: 24px;
+  }
+
+  #hbs-{{ section.id }} .hbs-logos-placeholder p {
+    color: rgba(255,255,255,0.5);
+    font-size: 14px;
+    line-height: 1.8;
+    margin: 0;
+  }
+
+  /* Video box centered over logos image */
+  #hbs-{{ section.id }} .hbs-video-box {
+  position: relative;
+  z-index: 2;
+  width: 78%;
+  aspect-ratio: 16/9;
+  overflow: hidden;
+  border-radius: 26px;
+  border: 1px solid rgba(255,255,255,0.15);
+  background: rgba(255,255,255,0.05);
+  backdrop-filter: blur(14px);
+  box-shadow:
+    0 0 50px rgba(168,85,247,0.28),
+    0 0 120px rgba(59,130,246,0.18),
+    0 30px 80px rgba(0,0,0,0.45);
+}
+
+  {% comment %} #hbs-{{ section.id }} .hbs-video-link {
+    display: block;
+    width: 100%;
+    height: 100%;
+    position: relative;
+    text-decoration: none;
+  }
+
+  #hbs-{{ section.id }} .hbs-video-thumb {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.45;
+  } {% endcomment %}
+
+  #hbs-{{ section.id }} .hbs-bg-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+  #hbs-{{ section.id }} .hbs-video-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  background: linear-gradient(
+    to bottom,
+    rgba(0,0,0,0.18),
+    rgba(0,0,0,0.58)
+  );
+}
+
+  #hbs-{{ section.id }} .hbs-video-eyebrow {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.65);
+    margin: 0;
+  }
+
+  #hbs-{{ section.id }} .hbs-video-title {
+    font-size: 22px;
+    font-weight: 900;
+    color: #ffffff;
+    margin: 0 0 14px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  #hbs-{{ section.id }} .hbs-play-btn {
+  border: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+#hbs-{{ section.id }} .hbs-play-btn svg {
+  width: 84px;
+  height: 84px;
+  filter:
+    drop-shadow(0 0 18px rgba(168,85,247,0.95))
+    drop-shadow(0 0 36px rgba(59,130,246,0.75));
+  transition: transform 0.25s ease;
+}
+
+  #hbs-{{ section.id }} .hbs-video-box:hover .hbs-play-btn svg {
+    transform: scale(1.1);
+  }
+
+  /* Scroll indicator */
+  #hbs-{{ section.id }} .hbs-scroll {
+    position: absolute;
+    left: 28px;
+    bottom: 44px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    z-index: 2;
+  }
+
+  #hbs-{{ section.id }} .hbs-scroll span {
+    writing-mode: vertical-rl;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.22em;
+    color: rgba(255,255,255,0.45);
+    text-transform: uppercase;
+  }
+
+  #hbs-{{ section.id }} .hbs-scroll-line {
+    width: 1px;
+    height: 56px;
+    background: linear-gradient(to bottom, rgba(255,255,255,0.4), transparent);
+    animation: hbsScroll 2s ease-in-out infinite;
+  }
+
+  @keyframes hbsScroll {
+    0%, 100% { opacity: 0.4; }
+    50% { opacity: 1; }
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 1024px) {
+    #hbs-{{ section.id }} .hbs-inner {
+      flex-direction: column;
+      padding: 80px 32px 60px;
+    }
+    #hbs-{{ section.id }} .hbs-left {
+      flex: unset;
+      max-width: 100%;
+      text-align: center;
+    }
+    #hbs-{{ section.id }} .hbs-subtext { max-width: 100%; }
+    #hbs-{{ section.id }} .hbs-badges { justify-content: center; }
+    #hbs-{{ section.id }} .hbs-right {
+      width: 100%;
+      min-height: 380px;
+    }
+    #hbs-{{ section.id }} .hbs-video-box { width: 75%; }
+  }
+
+  @media (max-width: 640px) {
+    #hbs-{{ section.id }} .hbs-video-box { width: 92%; }
+    #hbs-{{ section.id }} .hbs-headline { font-size: 48px; }
+  }
+
+  /* VIDEO POPUP */
+#hbs-{{ section.id }} .hbs-video-popup {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.82);
+  backdrop-filter: blur(8px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+}
+
+#hbs-{{ section.id }} .hbs-video-popup.active {
+  display: flex;
+}
+
+#hbs-{{ section.id }} .hbs-video-popup-inner {
+  width: 82%;
+  max-width: 1200px;
+  position: relative;
+}
+
+#hbs-{{ section.id }} .hbs-popup-video {
+  width: 100%;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+#hbs-{{ section.id }} .hbs-close-popup {
+  position: absolute;
+  top: -18px;
+  right: -18px;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  border: 1px solid rgba(255,255,255,0.2);
+  background: rgba(255,255,255,0.12);
+  backdrop-filter: blur(10px);
+  color: #ffffff;
+  font-size: 30px;
+  font-weight: 300;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 10000;
+  transition: all 0.25s ease;
+  box-shadow:
+    0 0 20px rgba(168,85,247,0.35),
+    0 0 40px rgba(59,130,246,0.25);
+}
+
+#hbs-{{ section.id }} .hbs-close-popup:hover {
+  transform: scale(1.08);
+  background: rgba(255,255,255,0.2);
+}
+</style>
+<script>
+  function openHbsVideoPopup() {
+    const popup = document.getElementById('hbsVideoPopup');
+
+    popup.classList.add('active');
+  }
+
+  function closeHbsVideoPopup() {
+    const popup = document.getElementById('hbsVideoPopup');
+
+    popup.classList.remove('active');
+
+    const video = popup.querySelector('.hbs-popup-video');
+
+    if (video) {
+      video.pause();
+      video.currentTime = 0;
+    }
+  }
+
+  document.addEventListener('click', function(e) {
+    const popup = document.getElementById('hbsVideoPopup');
+    const popupInner = document.querySelector('.hbs-video-popup-inner');
+    const playBtn = document.querySelector('.hbs-play-btn');
+
+    if (!popup.classList.contains('active')) return;
+
+    if (
+      popupInner &&
+      !popupInner.contains(e.target) &&
+      !playBtn.contains(e.target)
+    ) {
+      closeHbsVideoPopup();
+    }
+  });
+</script>
+
+{% schema %}
+{
+  "name": "Hero Brand Section",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Left Column — Text"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow_text",
+      "label": "Eyebrow Text",
+      "default": "PREMIUM WEB DESIGN AGENCY"
+    },
+    {
+      "type": "textarea",
+      "id": "headline",
+      "label": "Headline (use new lines for line breaks)",
+      "default": "WE GROW\nBRANDS\nONLINE"
+    },
+    {
+      "type": "textarea",
+      "id": "subtext",
+      "label": "Description",
+      "default": "We are a world-class web design agency creating brand strategies, custom websites & digital marketing campaigns to grow your company's brand online."
+    },
+    {
+      "type": "header",
+      "content": "CTA Button"
+    },
+    {
+      "type": "text",
+      "id": "cta_label",
+      "label": "Button Label",
+      "default": "REQUEST A QUOTE"
+    },
+    {
+      "type": "url",
+      "id": "cta_url",
+      "label": "Button URL"
+    },
+    {
+      "type": "header",
+      "content": "Trust Badges"
+    },
+    {
+      "type": "text",
+      "id": "badge_1_text",
+      "label": "Badge 1 — Stars label",
+      "default": "5 Star DesignRush Reviews"
+    },
+    {
+      "type": "text",
+      "id": "badge_2_label",
+      "label": "Badge 2 — Small label above",
+      "default": "Best Digital Agency of 2025"
+    },
+    {
+      "type": "text",
+      "id": "badge_2_text",
+      "label": "Badge 2 — Bold value",
+      "default": "Forbes"
+    },
+    {
+      "type": "header",
+      "content": "Right Column — Logos Image"
+    },
+    {
+      "type": "image_picker",
+      "id": "logos_image",
+      "label": "Logos Image — upload your pre-arranged logos image here"
+    },
+    {
+      "type": "text",
+      "id": "logos_image_alt",
+      "label": "Logos Image Alt Text",
+      "default": "Our partner logos"
+    },
+    {
+      "type": "header",
+      "content": "Right Column — Video Box"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_video_box",
+      "label": "Show Video / Promo Box (centered over logos)",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "video_eyebrow",
+      "label": "Video Box Eyebrow",
+      "default": "SEE OUR WORK"
+    },
+    {
+      "type": "text",
+      "id": "video_title",
+      "label": "Video Box Title",
+      "default": "IN ACTION"
+    },
+    {
+      "type": "url",
+      "id": "video_url",
+      "label": "Video URL (leave blank for no link)"
+    },
+    {
+      "type": "image_picker",
+      "id": "video_thumbnail",
+      "label": "Video Thumbnail Image"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Hero Brand Section"
+    }
+  ]
+}
+{% endschema %}
