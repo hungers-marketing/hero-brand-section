@@ -1,0 +1,1 @@
+![Alt Text](/hero-brand-section-image.jpeg)
